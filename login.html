@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Gravity Learning Tracker</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            background: #020617;
+            background-image: radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
+            color: #f8fafc;
+            padding: 1rem;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+            border-radius: 24px;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .badge {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .logo {
+            margin-bottom: 0.5rem;
+            font-size: 2.2rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+        }
+
+        .logo ion-icon {
+            color: #6366f1;
+            filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.5));
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper ion-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #475569;
+            font-size: 1.1rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            background: rgba(2, 6, 23, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 0.9rem 1rem 0.9rem 2.8rem;
+            color: white;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        .form-group input::placeholder {
+            color: #475569;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .divider {
+            margin: 1.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #334155;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .social-btns {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-btn {
+            flex: 1;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem;
+            border-radius: 10px;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .social-btn:hover {
+            background: rgba(15, 23, 42, 0.8);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .signup-link {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .signup-link a {
+            color: #6366f1;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 2rem 1.5rem;
+                border-radius: 20px;
+            }
+
+            .logo {
+                font-size: 1.8rem;
+            }
+
+            .subtitle {
+                font-size: 0.85rem;
+            }
+
+            .social-btns {
+                flex-direction: column;
+            }
+
+            .badge {
+                font-size: 0.6rem;
+                padding: 0.4rem 0.8rem;
+            }
+        }
+
+        /* Loading spinner */
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid transparent;
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-card">
+        <div class="badge">
+            <ion-icon name="shield-checkmark"></ion-icon> SECURE LOGIN
+        </div>
+
+        <div class="logo">
+            <ion-icon name="planet"></ion-icon> Gravity
+        </div>
+        <p class="subtitle">Welcome back! Sign in to continue your learning journey.</p>
+
+        <div class="error-message" id="error-msg"></div>
+
+        <form id="login-form">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <div class="input-wrapper">
+                    <ion-icon name="mail-outline"></ion-icon>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <ion-icon name="lock-closed-outline"></ion-icon>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem;">
+                    <label
+                        style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.85rem; color: #94a3b8;">
+                        <input type="checkbox" id="remember-me"
+                            style="accent-color: #6366f1; width: 16px; height: 16px;">
+                        Remember me
+                    </label>
+                    <a href="forgot-password.html"
+                        style="color: #f59e0b; font-size: 0.8rem; text-decoration: none;">Forgot Password?</a>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary" id="submit-btn">
+                <span id="btn-text">Sign In</span>
+            </button>
+        </form>
+
+        <div class="signup-link">
+            Don't have an account? <a href="signup.html">Sign Up</a>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('login-form');
+        const errorMsg = document.getElementById('error-msg');
+        const submitBtn = document.getElementById('submit-btn');
+        const btnText = document.getElementById('btn-text');
+        const emailInput = document.getElementById('email');
+        const rememberMe = document.getElementById('remember-me');
+
+        // Load remembered email on page load
+        const rememberedEmail = localStorage.getItem('gravity_remembered_email');
+        if (rememberedEmail) {
+            emailInput.value = rememberedEmail;
+            rememberMe.checked = true;
+        }
+
+        // Debug: Log what's in localStorage on page load
+        console.log('🔍 [LOGIN PAGE] LocalStorage Status:');
+        console.log('   - gravity_all_users:', localStorage.getItem('gravity_all_users'));
+        console.log('   - gravity_isLoggedIn:', localStorage.getItem('gravity_isLoggedIn'));
+
+        function showError(message) {
+            errorMsg.textContent = message;
+            errorMsg.classList.add('show');
+        }
+
+        function hideError() {
+            errorMsg.classList.remove('show');
+        }
+
+        function setLoading(loading) {
+            if (loading) {
+                btnText.textContent = 'Signing in...';
+                submitBtn.disabled = true;
+            } else {
+                btnText.textContent = 'Sign In';
+                submitBtn.disabled = false;
+            }
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            hideError();
+            setLoading(true);
+
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const password = document.getElementById('password').value;
+
+            // Save or clear remembered email based on checkbox
+            if (rememberMe.checked) {
+                localStorage.setItem('gravity_remembered_email', email);
+            } else {
+                localStorage.removeItem('gravity_remembered_email');
+            }
+
+            // Helper function to log login
+            function recordLogin(userEmail, role) {
+                let loginHistory = JSON.parse(localStorage.getItem('gravity_login_history')) || [];
+                loginHistory.unshift({
+                    email: userEmail,
+                    role: role,
+                    timestamp: new Date().toISOString(),
+                    displayTime: new Date().toLocaleString()
+                });
+                // Keep only last 20 logins
+                if (loginHistory.length > 20) loginHistory = loginHistory.slice(0, 20);
+                localStorage.setItem('gravity_login_history', JSON.stringify(loginHistory));
+            }
+
+            // Simulate brief loading for better UX
+            setTimeout(() => {
+                // Developer Admin Access
+                if (email === 'devadmin@gmail.com' && password === 'admin') {
+                    localStorage.setItem('gravity_isLoggedIn', 'true');
+                    localStorage.setItem('gravity_userRole', 'developer');
+
+                    let allUsers = JSON.parse(localStorage.getItem('gravity_all_users')) || [];
+                    let adminIndex = allUsers.findIndex(u => u.email === email);
+
+                    if (adminIndex === -1) {
+                        allUsers.push({
+                            email: email,
+                            firstName: 'Dev',
+                            lastName: 'Admin',
+                            password: 'admin',
+                            bio: 'System Developer',
+                            joined: new Date().toLocaleDateString(),
+                            lastLogin: new Date().toLocaleString(),
+                            loginCount: 1,
+                            level: 99
+                        });
+                    } else {
+                        // Update last login for existing admin
+                        allUsers[adminIndex].lastLogin = new Date().toLocaleString();
+                        allUsers[adminIndex].loginCount = (allUsers[adminIndex].loginCount || 0) + 1;
+                    }
+                    localStorage.setItem('gravity_all_users', JSON.stringify(allUsers));
+                    localStorage.setItem('gravity_profile', JSON.stringify(allUsers.find(u => u.email === email)));
+
+                    recordLogin(email, 'developer');
+                    console.log('✅ [LOGIN] Admin login successful. Total users:', allUsers.length);
+
+                    window.location.href = 'index.html';
+                    return;
+                }
+
+                // Check regular users
+                let allUsers = JSON.parse(localStorage.getItem('gravity_all_users')) || [];
+                const userIndex = allUsers.findIndex(u => u.email === email);
+
+                if (userIndex !== -1) {
+                    if (allUsers[userIndex].password === password) {
+                        // Update last login
+                        allUsers[userIndex].lastLogin = new Date().toLocaleString();
+                        allUsers[userIndex].loginCount = (allUsers[userIndex].loginCount || 0) + 1;
+                        localStorage.setItem('gravity_all_users', JSON.stringify(allUsers));
+
+                        localStorage.setItem('gravity_isLoggedIn', 'true');
+                        localStorage.setItem('gravity_userRole', 'user');
+                        localStorage.setItem('gravity_profile', JSON.stringify(allUsers[userIndex]));
+
+                        recordLogin(email, 'user');
+                        console.log('✅ [LOGIN] User login successful:', email);
+
+                        window.location.href = 'index.html';
+                    } else {
+                        setLoading(false);
+                        showError('Incorrect password. Please try again.');
+                    }
+                } else {
+                    setLoading(false);
+                    showError('Account not found. Please sign up first.');
+                }
+            }, 500);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Learning Tracker</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script>
+        // CRITICAL: Strict Auth Guard - Prevents flash of content for malpractice/unauthorized users
+        if (!localStorage.getItem('gravity_isLoggedIn')) {
+            window.location.replace('login.html');
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="profile.css">
+    <!-- Ionicons for Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <ion-icon name="planet-outline"></ion-icon> <span>Gravity</span>
+            </div>
+            <p
+                style="font-size: 0.65rem; color: var(--color-text-muted); margin: 0 0 2rem 0; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; text-align: center; opacity: 0.7;">
+                Elevate your learning equilibrium</p>
+
+            <nav class="nav-links">
+                <div class="nav-item active" data-target="profile">
+                    <ion-icon name="person-outline"></ion-icon> <span>Profile</span>
+                </div>
+                <div class="nav-item" data-target="dashboard">
+                    <ion-icon name="grid-outline"></ion-icon> <span>Dashboard</span>
+                </div>
+                <div class="nav-item" data-target="goals">
+                    <ion-icon name="flag-outline"></ion-icon> <span>Goals</span>
+                </div>
+                <div class="nav-item" data-target="library">
+                    <ion-icon name="library-outline"></ion-icon> <span>Library</span>
+                </div>
+                <div class="nav-item" data-target="calendar">
+                    <ion-icon name="calendar-outline"></ion-icon> <span>Calendar</span>
+                </div>
+                <div class="nav-item" data-target="ai-coach">
+                    <ion-icon name="hardware-chip-outline"></ion-icon> <span>AI Coach</span>
+                </div>
+                <div class="nav-item" id="nav-database" onclick="window.location.href='admin.html'">
+                    <ion-icon name="server-outline"></ion-icon> <span>Database</span>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div style="display: flex; align-items: center; gap: 2rem;">
+                    <h2 id="page-title">Profile</h2>
+                    <div class="global-actions" style="display: flex; gap: 1rem; align-items: center;">
+                        <button class="btn-icon" id="global-add-btn" title="Add New">
+                            <ion-icon name="add-outline"></ion-icon>
+                        </button>
+                        <button class="btn-icon" id="notification-btn" title="Notifications">
+                            <ion-icon name="notifications-outline"></ion-icon>
+                        </button>
+                    </div>
+                </div>
+                <div class="user-profile" id="user-profile-trigger">
+                    <span>Learner</span>
+                    <div class="avatar">L</div>
+                    <a href="javascript:logout()" title="Logout"
+                        style="margin-left: 0.5rem; display: flex; color: var(--color-text-muted);">
+                        <ion-icon name="log-out-outline" style="font-size: 1.2rem;"></ion-icon>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Global Add Dropdown Menu -->
+            <div id="global-add-menu" class="glass-panel global-dropdown">
+                <button
+                    onclick="document.getElementById('goal-modal').classList.add('active'); document.getElementById('global-add-menu').classList.remove('active');">
+                    <ion-icon name="flag-outline"></ion-icon> New Goal
+                </button>
+                <button
+                    onclick="document.getElementById('event-modal').classList.add('active'); document.getElementById('global-add-menu').classList.remove('active');">
+                    <ion-icon name="calendar-outline"></ion-icon> Create Event
+                </button>
+            </div>
+
+            <!-- Profile Section -->
+            <section id="profile" class="section active">
+                <!-- Cover Photo Area -->
+                <div class="profile-header">
+                    <div class="profile-avatar-large">L</div>
+                </div>
+
+                <div class="profile-container">
+                    <!-- Personal Info -->
+                    <div class="glass-panel" style="padding: 2rem;">
+                        <h3 style="margin-bottom: 1.5rem;">Personal Information</h3>
+                        <form id="profile-form">
+                            <div class="personal-info-grid">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label>First Name</label>
+                                    <input type="text" id="profile-first-name" value="Sai"
+                                        style="background: rgba(255,255,255,0.03);">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label>Last Name</label>
+                                    <input type="text" id="profile-last-name" value="Prasad"
+                                        style="background: rgba(255,255,255,0.03);">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="profile-email" value="demo@gravity.com"
+                                    style="background: rgba(255,255,255,0.03);">
+                            </div>
+                            <div class="form-group">
+                                <label>Bio</label>
+                                <textarea id="profile-bio"
+                                    style="width: 100%; padding: 0.8rem; border-radius: var(--radius-sm); border: 1px solid var(--glass-border); background: rgba(255,255,255,0.03); color: white; outline: none; min-height: 100px;">Passionate learner exploring the universe of code.</textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+
+                    <!-- Gamification / Badges -->
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div class="glass-panel" style="padding: 1.5rem;">
+                            <h3 style="margin-bottom: 1rem;">Current Level</h3>
+                            <div
+                                style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span style="font-weight: bold; color: var(--color-secondary);">Level 5
+                                    Explorer</span>
+                                <span style="font-size: 0.9rem; color: var(--color-text-muted);">2,450 / 3,000
+                                    XP</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-fill" style="width: 82%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel" style="padding: 1.5rem;">
+                            <h3 style="margin-bottom: 1rem;">Badges</h3>
+                            <div class="badge-grid">
+                                <div class="badge-item">
+                                    <div class="badge-icon"
+                                        style="background: linear-gradient(45deg, #FFD700, #FFA500);">
+                                        🏆</div>
+                                    <span style="font-size: 0.7rem;">Goal Getter</span>
+                                </div>
+                                <div class="badge-item">
+                                    <div class="badge-icon"
+                                        style="background: linear-gradient(45deg, #00FFFF, #00BFFF);">
+                                        ⚡</div>
+                                    <span style="font-size: 0.7rem;">Quick Learner</span>
+                                </div>
+                                <div class="badge-item" style="opacity: 0.3;">
+                                    <div class="badge-icon" style="background: #333; border: 1px solid #555;">
+                                        🔒</div>
+                                    <span style="font-size: 0.7rem;">Master</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section">
+                <div class="dashboard-grid">
+                    <div class="stat-card glass-panel">
+                        <h3>Total Progress</h3>
+                        <div class="stat-value" id="stat-progress">0%</div>
+                        <div class="progress-container">
+                            <div class="progress-fill" id="stat-progress-bar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <h3>Active Goals</h3>
+                        <div class="stat-value" id="stat-goals">0</div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <h3>Hours Learned</h3>
+                        <div class="stat-value" id="stat-hours">0</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <div class="glass-panel" style="padding: 2.5rem;">
+                        <h3 style="display: flex; align-items: center; gap: 0.8rem; color: var(--color-secondary);">
+                            <ion-icon name="pulse-outline" style="font-size: 1.8rem;"></ion-icon> Recent Activity
+                            <button class="btn-icon" onclick="clearActivities()" title="Clear all activities"
+                                style="margin-left: auto; width: 32px; height: 32px; font-size: 0.8rem;">
+                                <ion-icon name="trash-outline"></ion-icon>
+                            </button>
+                        </h3>
+                        <ul id="activity-log"
+                            style="list-style: none; margin-top: 1.5rem; color: var(--color-text-muted); display: grid; gap: 1.2rem;">
+                            <!-- Activity items will be injected here via JS -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Goals Section -->
+            <section id="goals" class="section">
+                <div class="goals-header"
+                    style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+                    <h2>Your Learning Goals</h2>
+                    <button class="btn"
+                        style="background: rgba(255,0,0,0.1); color: #ff6b6b; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.8rem;"
+                        onclick="clearGoals()">
+                        <ion-icon name="trash-outline"></ion-icon> Delete All
+                    </button>
+                </div>
+
+                <div class="goals-grid" id="goals-container">
+                    <!-- Goals will be injected here via JS -->
+                </div>
+            </section>
+
+            <!-- Add Goal Modal -->
+            <div id="goal-modal" class="modal">
+                <div class="modal-content glass-panel">
+                    <span class="close-modal">&times;</span>
+                    <h2>Create New Goal</h2>
+                    <form id="goal-form">
+                        <div class="form-group">
+                            <label for="goal-title">Goal Title</label>
+                            <input type="text" id="goal-title" placeholder="e.g., Learn React Patterns" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="goal-category">Category</label>
+                            <select id="goal-category">
+                                <option value="Development">Development</option>
+                                <option value="Design">Design</option>
+                                <option value="Business">Business</option>
+                                <option value="Soft Skills">Soft Skills</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="goal-target">Target Hours</label>
+                            <input type="number" id="goal-target" min="1" value="10" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Create
+                            Goal</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Global Search Section (Formerly Library) -->
+            <section id="library" class="section">
+                <div class="search-container" style="max-width: 800px; margin: 0 auto 3rem auto; text-align: center;">
+                    <h2
+                        style="margin-bottom: 0.5rem; font-size: 2.5rem; background: linear-gradient(to right, #fff, #aaa); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800;">
+                        Knowledge Hub</h2>
+                    <p style="color: var(--color-text-muted); margin-bottom: 2.5rem; font-size: 1.1rem;">Search across
+                        your goals, resources, and the global web.</p>
+
+                    <div style="position: relative; margin-bottom: 2rem;">
+                        <div class="search-box glass-panel"
+                            style="display: flex; align-items: center; padding: 0.5rem 1rem; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 40px rgba(0,0,0,0.3); border-radius: 30px;">
+                            <ion-icon name="search-outline"
+                                style="font-size: 1.5rem; color: var(--color-primary); margin-left: 0.5rem;"></ion-icon>
+                            <input type="text" id="global-search-input" placeholder="Type a prompt or search the web..."
+                                style="background: transparent; border: none; color: white; font-size: 1.1rem; width: 100%; padding: 1rem; outline: none;">
+
+                            <div style="display: flex; gap: 0.8rem; align-items: center; padding-right: 0.5rem;">
+                                <button class="btn-google" id="direct-google-btn" title="Search on Google Chrome">
+                                    <ion-icon name="logo-google"></ion-icon>
+                                    <span class="google-pill">Search</span>
+                                </button>
+                                <kbd
+                                    style="background: rgba(255,255,255,0.1); padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.75rem; color: var(--color-text-muted); border: 1px solid rgba(255,255,255,0.1); font-weight: bold;">ENTER</kbd>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="search-filters"
+                        style="display: flex; gap: 0.8rem; justify-content: center; margin-bottom: 3rem; flex-wrap: wrap;">
+                        <button class="filter-pill active" data-filter="all">All Results</button>
+                        <button class="filter-pill" data-filter="goals">My Goals</button>
+                        <button class="filter-pill" data-filter="library">Resource Library</button>
+                        <button class="filter-pill" data-filter="web">Web Discovery</button>
+                    </div>
+
+                    <div id="search-trending" style="display: none;">
+                    </div>
+                </div>
+
+                <div class="resources-grid" id="search-results-container">
+                    <!-- Search Results injected via JS -->
+                </div>
+            </section>
+
+
+            <!-- Calendar Section -->
+            <section id="calendar" class="section">
+                <div class="calendar-container"
+                    style="display: grid; grid-template-columns: 240px 1fr; gap: 2rem; height: calc(100vh - 150px);">
+                    <!-- Calendar Sidebar -->
+                    <aside class="glass-panel"
+                        style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1.5rem; overflow-y: auto;">
+                        <button id="btn-create-event" class="btn btn-primary"
+                            style="padding: 0.8rem; border-radius: 30px; display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+                            <ion-icon name="add-outline" style="font-size: 1.5rem;"></ion-icon> Create
+                        </button>
+
+                        <!-- Event Search -->
+                        <div class="search-box glass-panel"
+                            style="padding: 0.4rem 0.8rem; display: flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.03);">
+                            <ion-icon name="search-outline"
+                                style="font-size: 1rem; color: var(--color-text-muted);"></ion-icon>
+                            <input type="text" id="calendar-event-search" placeholder="Search events..."
+                                style="background: transparent; border: none; color: white; font-size: 0.8rem; outline: none; width: 100%;">
+                        </div>
+
+                        <div>
+                            <h4
+                                style="font-size: 0.75rem; color: var(--color-text-muted); text-transform: uppercase; margin-bottom: 1rem; letter-spacing: 1px;">
+                                My Calendars</h4>
+                            <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                                <label
+                                    style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer; font-size: 0.85rem;">
+                                    <input type="checkbox" checked style="accent-color: var(--color-primary);">
+                                    Learning
+                                    Path
+                                </label>
+                                <label
+                                    style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer; font-size: 0.85rem;">
+                                    <input type="checkbox" checked style="accent-color: var(--color-secondary);">
+                                    Sessions
+                                </label>
+                                <label
+                                    style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer; font-size: 0.85rem;">
+                                    <input type="checkbox" checked style="accent-color: var(--color-accent);">
+                                    Collaboration
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Upcoming Agenda -->
+                        <div style="margin-top: 1rem;">
+                            <h4
+                                style="font-size: 0.75rem; color: var(--color-text-muted); text-transform: uppercase; margin-bottom: 1rem; letter-spacing: 1px;">
+                                Upcoming</h4>
+                            <div id="calendar-agenda" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                                <!-- Items injected via JS -->
+                            </div>
+                        </div>
+
+                        <div style="margin-top: auto; padding: 1rem 0 0 0; border-top: 1px solid var(--glass-border);">
+                            <p style="font-size: 0.75rem; color: var(--color-text-muted);">Today</p>
+                            <h3 style="font-size: 1.1rem;" id="side-today-date">---</h3>
+                        </div>
+                    </aside>
+
+                    <!-- Main Calendar Area -->
+                    <div class="calendar-main glass-panel"
+                        style="display: flex; flex-direction: column; overflow: hidden;">
+                        <div class="calendar-header-pro">
+                            <h3 id="calendar-header-title" style="font-size: 1.5rem; color: #fff; min-width: 220px;">
+                                ---</h3>
+                            <div class="calendar-nav-pro">
+                                <button id="btn-today" class="btn-today">Today</button>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <button class="btn-icon" id="btn-prev"
+                                        style="width: 32px; height: 32px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border);"><ion-icon
+                                            name="chevron-back-outline"></ion-icon></button>
+                                    <button class="btn-icon" id="btn-next"
+                                        style="width: 32px; height: 32px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border);"><ion-icon
+                                            name="chevron-forward-outline"></ion-icon></button>
+                                </div>
+                            </div>
+                            <div class="view-toggles"
+                                style="display: flex; background: rgba(255,255,255,0.05); border-radius: 12px; padding: 4px;">
+                                <button class="btn-view active" data-view="month">Month</button>
+                                <button class="btn-view" data-view="week">Week</button>
+                                <button class="btn-view" data-view="day">Day</button>
+                            </div>
+                        </div>
+
+                        <div class="calendar-grid-header"
+                            style="display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-weight: bold; color: var(--color-text-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; padding: 1rem 0; border-bottom: 1px solid var(--glass-border); background: rgba(255,255,255,0.02);">
+                            <div>Sun</div>
+                            <div>Mon</div>
+                            <div>Tue</div>
+                            <div>Wed</div>
+                            <div>Thu</div>
+                            <div>Fri</div>
+                            <div>Sat</div>
+                        </div>
+                        <div class="calendar-grid" id="calendar-grid"
+                            style="flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); overflow-y: auto;">
+                            <!-- Days injected via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Popover (Global) -->
+                <div id="event-popover" class="event-popover"></div>
+            </section>
+
+            <!-- Event Create Modal -->
+            <div id="event-modal" class="modal">
+                <div class="modal-content glass-panel" style="width: 450px;">
+                    <span class="close-modal">&times;</span>
+                    <h2>Add Event</h2>
+                    <form id="event-form" style="margin-top:1.5rem;">
+                        <div class="form-group">
+                            <input type="text" id="event-title" placeholder="Add title" required
+                                style="font-size: 1.5rem; background:transparent; border:none; border-bottom: 2px solid var(--color-primary); border-radius: 0; padding-left: 0;">
+                        </div>
+                        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                            <div class="form-group" style="flex: 1;">
+                                <label>Date</label>
+                                <input type="date" id="event-date" value="2025-12-31">
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label>Time</label>
+                                <input type="time" id="event-time" value="10:00">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Calendar</label>
+                            <select id="event-type">
+                                <option value="Learning Path">Learning Path</option>
+                                <option value="Sessions">Sessions</option>
+                                <option value="Collaboration">Collaboration</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="event-desc" placeholder="Add description"
+                                style="width: 100%; min-height: 80px; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); color: white; padding: 0.5rem; border-radius: 4px; outline: none;"></textarea>
+                        </div>
+                        <div class="form-group"
+                            style="display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem;">
+                            <input type="checkbox" id="event-reminder" style="width: auto;">
+                            <label style="margin-bottom: 0;">Set 15min Reminder</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Save
+                            Event</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- AI Coach Section -->
+            <section id="ai-coach" class="section">
+                <div class="ai-container" style="display: flex; flex-direction: column; height: 70vh;">
+                    <div class="glass-panel"
+                        style="flex: 1; margin-bottom: 1rem; padding: 1.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem;"
+                        id="chat-messages">
+                        <div class="ai-msg glass-panel"
+                            style="align-self: flex-start; max-width: 80%; padding: 1rem; border-bottom-left-radius: 0; background: rgba(var(--hue-primary), 70%, 60%, 0.1);">
+                            <p>Hello! I'm your **Gravity AI Coach**. How can I help you with your learning goals
+                                today?
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="search-box glass-panel"
+                        style="display: flex; gap: 1rem; align-items: center; padding: 0.5rem 1rem;">
+                        <input type="text" id="ai-input" placeholder="Ask anything about your path..."
+                            style="background: transparent; border: none; color: white; flex: 1; outline: none;">
+                        <button id="send-btn" class="btn btn-primary"
+                            style="padding: 0.6rem; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                            <ion-icon name="paper-plane-outline"></ion-icon>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
